@@ -117,10 +117,9 @@ If the timestep is given in minutes, it  must be a divisor of 1440 (minutes in a
 The given timestep is used to produce available data time points by counting from 00:00 hours forwards.
 
 
-<pre><code> 
-<b>
-The example below shows the timestep parameter's
-behaviour</b> 
+<pre><code><b>
+The example below shows the timestep parameter's behaviour</b> 
+
 If a timestep of value 180 is given, the produced time points are
 00:00, 03:00, 06:00, 09:00, 12:00, 15:00, 18:00, 21:00. Time points
 are in local time.
