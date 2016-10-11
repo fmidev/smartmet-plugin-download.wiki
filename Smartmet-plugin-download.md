@@ -117,30 +117,27 @@ If the timestep is given in minutes, it  must be a divisor of 1440 (minutes in a
 The given timestep is used to produce available data time points by counting from 00:00 hours forwards.
 
 
-<pre><code> <b>The example below shows the timestep parameter's
+<pre><code> 
+<b>The example below shows the timestep parameter's
 behaviour</b> 
 
 If a timestep of value 180 is given, the produced time points are
 00:00, 03:00, 06:00, 09:00, 12:00, 15:00, 18:00, 21:00. Time points
 are in local time.
 
-
 When starttime is +0h (the request time) for an example 2014-11-15
-15:58 in local time (+02:00 offset from UTC in Finland during winter
-time).
-
+15:58 in local time (+02:00 offset from UTC in Finland during
+the  winter time).
 
 From timestep produced time points it is then checked what is the next
 available time point for a given starttime. In this example when the
 starttime is at 15:58 the next available time point is at 18:00.
 
-
 The data returned (at least in GRIB2-format) now contains a grib
- message that contains the time for 2014-11-15T16:00Z (UTC time). The
- next message contains data for time 2014-11-15T19:00Z which is three
- hours after the previous time point.
-
-  </code></pre>
+message that contains the time for 2014-11-15T16:00Z (UTC time). 
+The next message contains data for time 2014-11-15T19:00Z which 
+is three  hours after the previous time point.
+</code></pre>
 
  The default timestep is the data timestep. If the timestep is nonpositive, an error message is returned.
 
