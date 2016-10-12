@@ -18,11 +18,22 @@ Table of Contents
   * [Example queries](#example-queries)
 
 
-#Introduction
-The Smartmet download plugin provides access to the timeseries data which is interpolated from the flatfiles. The data returned uses  grib (grib1 or grib2), netcfd or qd format.
+#Introduction 
+
+The Smartmet download plugin provides access to the timeseries
+data. It provides grid data from qengine as binary data. The plugin
+supports GRIB (GRIB1 or GRIB2), NetCDF and queryData format. Supports all
+proj.4 projections depending on the output format.
+
+Download plugin supports slicing the data by area (bbox), elevation
+(pressure and/or model level) and time (start time, end time and
+origin time). With this plugin we can define the grid resolution by
+selecting every Nth grid point along the x and the y direction and
+also by grid size based on the number of cells in the x and the y
+direction.
 
 #Interface
-The interface derives from pointforecast module. See it's documentation for the options below:
+The interface derives from the timeseries module. See it's documentation for the options below:
 
 * starttime, endtime
 * timestep=X (minutes 15,60,180,360,720,1440)
@@ -31,7 +42,7 @@ The interface derives from pointforecast module. See it's documentation for the 
 * levels=1000,925,850,700,500,400,300,250,200,100,50
 * param=Temperature,DewPoint,Humidity,WindSpeedMS,WindDirection,WindUMS,WindVMS,Pressure,Precipitation1h,TotalCloudCover,GeopHeight
 * projection (f.eg. projection=epsg:4326)
-* format=grib1|grib2|netcfd|qd
+* format=GRIB1|GRIB2|netcfd|qd
 * model(or producer)=hirlam_eurooppa_pinta|hirlam_eurooppa_painepinta
 * gridstep=x,y (select every Nth cell to the x and the y direction)
 * gridsize=x,y (number of cells in the x and the y direction). Applies only when reprojections may change the output grid.
@@ -61,7 +72,7 @@ Regular newbase parameter names such as Temperature, WindSpeedMS are are recogni
 
 ### Numeric parameters
 Newbase numbers are allowed as parameter identifiers. 
-Available parameter names and numbers can be viewed in <a href="https://wiki.fmi.fi/display/PROD/Oliohakurajapinnan+parametrinumerot">Oliohakurajapinnan parametrinumerot</a>
+
 
 ## Time control
 There are three basic methods for extracting/accessing the data with timestamps:
@@ -75,7 +86,7 @@ It is not possible to specify both a timestep and specific times, but it is poss
 
 ### Origintime
 
-The query string field "origintime" can be used to select a specific data file to be read by the Smartmet server. Each query data file should have a distinct origintime, i.e,   the time the data was created. This is used more as a unique identification number for a data file than as a definition of the data contents. Origintime itself does not necessarily relate to the time parameters in the data rows. For example,  the query data files can be created with the same forecast contents multiple times, but the origintime changes for  each run.
+The query string field "origintime" can be used to select a specific data file to be read by the Smartmet server. Each queryData file should have a distinct origintime, i.e,   the time the data was created. This is used more as a unique identification number for a data file than as a definition of the data contents. Origintime itself does not necessarily relate to the time parameters in the data rows. For example,  the queryData files can be created with the same forecast contents multiple times, but the origintime changes for  each run.
 
 The origintime for the data to use can be chosen with the option:
 
@@ -132,7 +143,7 @@ From timestep produced time points it is then checked what is the next
 available time point for a given starttime. In this example when the
 starttime is at 15:58 the next available time point is at 18:00.
 
-The data returned (at least in GRIB2-format) now contains a grib
+The data returned (at least in GRIB2-format) now contains a GRIB
 message that contains the time for 2014-11-15T16:00Z (UTC time). 
 The next message contains data for time 2014-11-15T19:00Z which 
 is three  hours after the previous time point.
@@ -154,13 +165,13 @@ If the value is nonpositive, an error message is returned.
 
 Option syntax: 
 <pre><code>packing=type </code></pre>
-This option is used to select the packing type for the grib format output. The given type is used as it is. The default type is grib_simple.
+This option is used to select the packing type for the GRIB format output. The given type is used as it is. The default type is GRIB_simple.
 
 Note: some packing types can cause overhead at the server and these types should not be applied unless there are special reasons such as it is necessary to transfer less data due to the slow communication link etc.
 
 ## Projections
 
-The plugin uses gdal, so in theory any projection known by proj.4 may work. In practice, only some of them are feasible for grib. The following projections are safe choices:
+The plugin uses gdal, so in theory any projection known by proj.4 may work. In practice, only some of them are feasible for GRIB. The following projections are safe choices:
 
 * EPSG:4326
 * EPSG:3995
@@ -173,11 +184,11 @@ If projection is not given, the  original projection of the data is returned.
 
 # Example queries
 
-* Default producer, grib2
-* Default producer, grib1
-* Hirlam painepinta, grib2
-* Hirlam painepinta, grib1
-* Hirlam pinta, bbox, grib1
-*  Hirlam painepinta, bbox, grib2
-* Hirlam painepinta, bbox, levels, grib2
-* Hirlam pinta, bbox, timestep, grib2 
+* Default producer, GRIB2
+* Default producer, GRIB1
+* Hirlam painepinta, GRIB2
+* Hirlam painepinta, GRIB1
+* Hirlam pinta, bbox, GRIB1
+* Hirlam painepinta, bbox, GRIB2
+* Hirlam painepinta, bbox, levels, GRIB2
+* Hirlam pinta, bbox, timestep, GRIB2 
