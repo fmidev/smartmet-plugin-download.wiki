@@ -22,7 +22,7 @@ Table of Contents
 
 The Smartmet download plugin provides access to the timeseries
 data. It provides grid data from qengine as binary data. The plugin
-supports GRIB (GRIB1 or GRIB2), NetCDF and queryData format. Supports all
+supports GRIB (GRIB1 or GRIB2), NetCDF and queryData formats. Supports all
 proj.4 projections depending on the output format.
 
 Download plugin supports slicing the data by area (bbox), elevation
