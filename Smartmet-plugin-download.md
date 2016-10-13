@@ -22,7 +22,7 @@ Table of Contents
 
 The Smartmet download plugin provides access to the timeseries
 data. It provides grid data from qengine as binary data. The plugin
-supports GRIB (GRIB1 or GRIB2), NetCDF and queryData formats. Supports all
+supports GRIB (GRIB1 or GRIB2), NetCDF and QueryData formats. Supports all
 proj.4 projections depending on the output format.
 
 Download plugin supports slicing the data by area (bbox), elevation
@@ -86,7 +86,7 @@ It is not possible to specify both a timestep and specific times, but it is poss
 
 ### Origintime
 
-The query string field "origintime" can be used to select a specific data file to be read by the Smartmet server. Each queryData file should have a distinct origintime, i.e,   the time the data was created. This is used more as a unique identification number for a data file than as a definition of the data contents. Origintime itself does not necessarily relate to the time parameters in the data rows. For example,  the queryData files can be created with the same forecast contents multiple times, but the origintime changes for  each run.
+The query string field "origintime" can be used to select a specific data file to be read by the Smartmet server. Each QueryData file should have a distinct origintime, i.e,   the time the data was created. This is used more as a unique identification number for a data file than as a definition of the data contents. Origintime itself does not necessarily relate to the time parameters in the data rows. For example,  the QueryData files can be created with the same forecast contents multiple times, but the origintime changes for  each run.
 
 The origintime for the data to use can be chosen with the option:
 
