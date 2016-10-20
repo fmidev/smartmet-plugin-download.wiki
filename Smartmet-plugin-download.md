@@ -1,6 +1,9 @@
 Table of Contents
 =================
+Table of Contents
+=================
 
+  * [Table of Contents](#table-of-contents)
   * [Introduction](#introduction)
   * [Interface](#interface)
     * [Levels](#levels)
@@ -15,15 +18,39 @@ Table of Contents
     * [Packing](#packing)
     * [Projections](#projections)
   * [Configuration](#configuration)
+    * [Main configuration file](#main-configuration-file)
+    * [GRIB_API to NewBase parameter mapping.](#grib_api-to-newbase-parameter-mapping)
+      * [JSON-style GRIB-parameters mapping](#json-style-grib-parameters-mapping)
+        * [gribid](#gribid)
+        * [newbaseid](#newbaseid)
+        * [name](#name)
+        * [offset](#offset)
+        * [divisor](#divisor)
+        * [leveltype :](#leveltype-)
+        * [levelvalue](#levelvalue)
+        * [center](#center)
+        * [aggregatetype](#aggregatetype)
+        * [aggregatelength](#aggregatelength)
+        * [templatenumber](#templatenumber)
+    * [NetCDF to NewBase parameter mapping](#netcdf-to-newbase-parameter-mapping)
+        * [newbaseid](#newbaseid-1)
+        * [name](#name-1)
+        * [offset](#offset-1)
+        * [divisor](#divisor-1)
+        * [leveltype :](#leveltype--1)
+        * [levelvalue](#levelvalue-1)
+        * [aggregatetype](#aggregatetype-1)
+        * [aggregatelength](#aggregatelength-1)
   * [Example queries](#example-queries)
 
-
+ 
 #Introduction 
 
-The Smartmet download plugin provides access to the timeseries
-data. It provides grid data from qengine as binary data. The plugin
-supports GRIB (GRIB1 or GRIB2), NetCDF and QueryData formats. Supports all
-proj.4 projections depending on the output format.
+The Smartmet download plugin provides access to the timeseries data
+interpolated from the querydata. It provides grid data from the qengine as
+binary data. The plugin supports GRIB (GRIB1 or GRIB2), NetCDF and
+QueryData formats. Supports all proj.4 projections depending on the
+output format.
 
 Download plugin supports slicing the data by area (bbox), elevation
 (pressure and/or model level) and time (start time, end time and
@@ -71,7 +98,7 @@ The parameter option is used for selecting the parameters that are to be extract
 Regular newbase parameter names such as Temperature, WindSpeedMS are are recognized as it  is.
 
 ### Numeric parameters
-Newbase numbers are allowed as parameter identifiers. 
+Newbase numbers are allowed as parameter identifiers. For example, the newbaseid, 1, referes to the "air_pressure_at_sea_level", which has standardname "air_pressure_at_sea_level" and a longname  "Air pressure at sea level".
 
 
 ## Time control
@@ -180,15 +207,124 @@ The plugin uses gdal, so in theory any projection known by proj.4 may work. In p
 If projection is not given, the  original projection of the data is returned.
 
 # Configuration
-* NetCDF parameters
+
+## Main configuration file
+
+The Download plugin's main configuration file is
+set in Smartmet server's configuration. The configuration file defines
+format specific configuration files for parameter mapping.
+
+Configuration file for GRIB parameter mapping can be given as follows.  If GRIB
+output is not required this setting can be omitted.
+
+<pre><code> 
+gribconfig = <filename>;
+</code></pre>
+
+Configuration file for NetCDF parameter mapping can be given as follows.  If NetCDF output is not required this setting can be omitted.
+
+<pre><code> 
+netcdfconfig = <filename>;
+</code></pre>
+
+Path for temporary NetCDF files.
+<pre><code> 
+tempdirectory = <pathname>;
+</code></pre>
+
+* default: /dev/shm. 
+* Note: for better performance memory mapped file system should be used. Complete NetCDF files (multiple files when  processing simultaneous download requests) are written to this  location; disk space availability could become an issue.
+
+## GRIB_API to NewBase parameter mapping.
+
+###JSON-style GRIB-parameters mapping
+
+Configuration file grib.json contains  a list of elements and each element represents a single NewBase-GRIB_API mapping [ mapping_node1, mapping_node2 ...]
+
+Each mapping_node contains key-value-pairs where the key can be any of the following: 
+
+gribid, newbaseid, name, offset, divisor, leveltype, levelvalue, centre, aggregatetype, aggregatelength, templatenumber
+
+####gribid
+value of a GRIB-API paramId
+
+####newbaseid
+value of a Newbase parameter number
+
+####name
+Text representing the name of the element
+
+####offset
+out_value = ( in_value + offset ) / divisor
+default: 0
+
+####divisor
+out_value = ( in_value + offset ) / divisor
+default = 1
+
+####leveltype :
+The level type definition in NewBase
+
+####levelvalue
+The level value for Newbase
+
+####center
+GRIB-API centre definition. efkl for the local FMI definitions. Note: center != centre
+
+####aggregatetype
+GRIB-API method of aggregate
+
+####aggregatelength
+Duration of aggregation  in minutes
+For example, for  00-24 UTC maximum temperature at 2 meters, which has a gribid of 51 and  anewbaseid 358, has an aggregate length of 1440 minutes, ie, 24 hours * 60 minutes.
+
+####templatenumber
+GRIB-APIn productDefinitionTemplateNumber http://old.ecmwf.int/publications/manuals/d/gribapi/fm92/grib2/detail/ctables/4/0/
+
+##NetCDF to NewBase parameter mapping
+
+The configuration file  netcdf.json which contains  a list of elements and each element represents a single NewBase-NetCDF_API mapping [ mapping_node1, mapping_node2 ...]
+
+Each mapping_node contains key-value-pairs where the key can be any of the following: 
+
+newbaseid, name, standardname, longname, unit, divisor, offset,aggregatetype, aggregatelength.
+
+####newbaseid
+value of a Newbase parameter number
+
+####name
+Text representing the name of the element
+
+####offset
+out_value = ( in_value + offset ) / divisor
+default: 0
+
+####divisor
+out_value = ( in_value + offset ) / divisor
+default = 1
+
+####leveltype :
+The level type definition in NewBase
+
+####levelvalue
+The level value for Newbase
+
+
+####aggregatetype
+NetCFD method of aggregate
+
+####aggregatelength
+Aggregate duration  in minutes.
+
+
 
 # Example queries
 
 * Default producer, GRIB2
 * Default producer, GRIB1
-* Hirlam painepinta, GRIB2
-* Hirlam painepinta, GRIB1
+* Hirlam pressure levels, GRIB2
+* Hirlam pressure levels, GRIB1
 * Hirlam pinta, bbox, GRIB1
-* Hirlam painepinta, bbox, GRIB2
-* Hirlam painepinta, bbox, levels, GRIB2
+* Hirlam pressure levels, bbox, GRIB2
+* Hirlam pressure levels, bbox, levels, GRIB2
 * Hirlam pinta, bbox, timestep, GRIB2 
