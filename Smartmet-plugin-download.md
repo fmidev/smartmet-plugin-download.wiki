@@ -16,29 +16,34 @@ Table of Contents
     * [Projections](#projections)
   * [Configuration](#configuration)
     * [Main configuration file](#main-configuration-file)
+      * [GRIB Configuration](#grib-configuration)
+      * [NetCDF Configuration](#netcdf-configuration)
+      * [Producers](#producers)
+      * [Path for temporary NetCDF files.](#path-for-temporary-netcdf-files)
     * [GRIB_API to QueryData parameter mapping.](#grib_api-to-querydata-parameter-mapping)
-      * [JSON-style GRIB-parameters mapping](#json-style-grib-parameters-mapping)
-        * [gribid](#gribid)
-        * [QueryDataid](#querydataid)
-        * [name](#name)
-        * [offset](#offset)
-        * [divisor](#divisor)
-        * [leveltype :](#leveltype-)
-        * [levelvalue](#levelvalue)
-        * [center](#center)
-        * [aggregatetype](#aggregatetype)
-        * [aggregatelength](#aggregatelength)
-        * [templatenumber](#templatenumber)
+      * [gribid](#gribid)
+      * [QueryDataid](#querydataid)
+      * [name](#name)
+      * [offset](#offset)
+      * [divisor](#divisor)
+      * [leveltype :](#leveltype-)
+      * [levelvalue](#levelvalue)
+      * [center](#center)
+      * [aggregatetype](#aggregatetype)
+      * [aggregatelength](#aggregatelength)
+      * [templatenumber](#templatenumber)
     * [NetCDF to QueryData parameter mapping](#netcdf-to-querydata-parameter-mapping)
-        * [QueryDataid](#querydataid-1)
-        * [name](#name-1)
-        * [offset](#offset-1)
-        * [divisor](#divisor-1)
-        * [leveltype :](#leveltype--1)
-        * [levelvalue](#levelvalue-1)
-        * [aggregatetype](#aggregatetype-1)
-        * [aggregatelength](#aggregatelength-1)
+      * [QueryDataid](#querydataid-1)
+      * [name](#name-1)
+      * [offset](#offset-1)
+      * [divisor](#divisor-1)
+      * [leveltype :](#leveltype--1)
+      * [levelvalue](#levelvalue-1)
+      * [aggregatetype](#aggregatetype-1)
+      * [aggregatelength](#aggregatelength-1)
   * [Example queries](#example-queries)
+
+
 
 
 #Introduction 
@@ -213,7 +218,7 @@ format specific configuration files for parameter mapping.
 
 ###GRIB Configuration
 Configuration file for GRIB parameter mapping can be given as follows.  If GRIB
-output is not required this setting can be omitted. The configuraion file for the GRIB parameter mapping is given in the subsection GRIB_API to QueryData parameter mapping #grib_api-to-querydata-parameter-mapping
+output is not required this setting can be omitted. The configuraion file for the GRIB parameter mapping is given in the subsection  [GRIB_API to QueryData parameter mapping.](#grib_api-to-querydata-parameter-mapping)
 
 <pre><code> 
 gribconfig = <filename>;
@@ -221,7 +226,7 @@ gribconfig = <filename>;
 
 ###NetCDF Configuration
 
-Configuration file for NetCDF parameter mapping can be given as follows.  If NetCDF output is not required this setting can be omitted. The configuraion file for the NetCDF  parameter mapping is given in the subsection NetCDF to QueryData parameter mapping
+Configuration file for NetCDF parameter mapping can be given as follows.  If NetCDF output is not required this setting can be omitted. The configuraion file for the NetCDF  parameter mapping is given in the subsection [NetCDF to QueryData parameter mapping](#netcdf-to-querydata-parameter-mapping)
 
 <pre><code> 
 netcdfconfig = <filename>;
@@ -241,48 +246,46 @@ tempdirectory = <pathname>;
 
 ## GRIB_API to QueryData parameter mapping.
 
-###JSON-style GRIB-parameters mapping
-
 Configuration file grib.json contains  a list of elements and each element represents a single QueryData-GRIB_API mapping [ mapping_node1, mapping_node2 ...]
 
 Each mapping_node contains key-value-pairs where the key can be any of the following: 
 
 gribid, QueryDataid, name, offset, divisor, leveltype, levelvalue, centre, aggregatetype, aggregatelength, templatenumber
 
-####gribid
+###gribid
 value of a GRIB-API paramId
 
-####QueryDataid
+###QueryDataid
 value of a QueryData parameter number
 
-####name
+###name
 Text representing the name of the element
 
-####offset
+###offset
 out_value = ( in_value + offset ) / divisor
 default: 0
 
-####divisor
+###divisor
 out_value = ( in_value + offset ) / divisor
 default = 1
 
-####leveltype :
+###leveltype :
 The level type definition in QueryData
 
-####levelvalue
+###levelvalue
 The level value for QueryData
 
-####center
+###center
 GRIB-API centre definition. efkl for the local FMI definitions. Note: center != centre
 
-####aggregatetype
+###aggregatetype
 GRIB-API method of aggregate
 
-####aggregatelength
+###aggregatelength
 Duration of aggregation  in minutes
 For example, for  00-24 UTC maximum temperature at 2 meters, which has a gribid of 51 and  QueryDataid 358, has an aggregate length of 1440 minutes, i.e., 24 hours * 60 minutes.
 
-####templatenumber
+###templatenumber
 
 <a href="http://apps.ecmwf.int/codes/grib/format/grib2/ctables/4/0">GRIB-APIn productDefinitionTemplateNumber.
 
@@ -294,31 +297,31 @@ Each mapping_node contains key-value-pairs where the key can be any of the follo
 
 QueryDataid, name, standardname, longname, unit, divisor, offset,aggregatetype, aggregatelength.
 
-####QueryDataid
+###QueryDataid
 value of a QueryData parameter number
 
-####name
+###name
 Text representing the name of the element
 
-####offset
+###offset
 out_value = ( in_value + offset ) / divisor
 default: 0
 
-####divisor
+###divisor
 out_value = ( in_value + offset ) / divisor
 default = 1
 
-####leveltype :
+###leveltype :
 The level type definition in QueryData
 
-####levelvalue
+###levelvalue
 The level value for QueryData
 
 
-####aggregatetype
+###aggregatetype
 NetCFD method of aggregate
 
-####aggregatelength
+###aggregatelength
 Aggregate duration  in minutes.
 
 
