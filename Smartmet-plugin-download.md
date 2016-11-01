@@ -200,7 +200,7 @@ Note: some packing types can cause overhead at the server and these types should
 
 ## Projections
 
-The plugin uses gdal, so in theory any projection known by proj.4 may work. In practice, only some of them are feasible for GRIB. The following projections are safe choices:
+The plugin uses gdal, <a href="www.gdal.org">Geospatial Data Abstraction Library</a>, so in theory any projection known by proj.4 may work. In practice, only some of them are feasible for GRIB. The following projections are safe choices:
 
 * EPSG:4326
 * EPSG:3995
@@ -287,7 +287,7 @@ For example, for  00-24 UTC maximum temperature at 2 meters, which has a gribid 
 
 ###templatenumber
 
-<a href="http://apps.ecmwf.int/codes/grib/format/grib2/ctables/4/0">GRIB-APIn productDefinitionTemplateNumber.
+<a href="http://apps.ecmwf.int/codes/grib/format/grib2/ctables/4/0">GRIB-APIn productDefinitionTemplateNumber</a>
 
 ##NetCDF to QueryData parameter mapping
 
