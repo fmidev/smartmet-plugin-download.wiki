@@ -1,9 +1,6 @@
 Table of Contents
 =================
-Table of Contents
-=================
 
-  * [Table of Contents](#table-of-contents)
   * [Introduction](#introduction)
   * [Interface](#interface)
     * [Levels](#levels)
@@ -19,10 +16,10 @@ Table of Contents
     * [Projections](#projections)
   * [Configuration](#configuration)
     * [Main configuration file](#main-configuration-file)
-    * [GRIB_API to NewBase parameter mapping.](#grib_api-to-newbase-parameter-mapping)
+    * [GRIB_API to QueryData parameter mapping.](#grib_api-to-querydata-parameter-mapping)
       * [JSON-style GRIB-parameters mapping](#json-style-grib-parameters-mapping)
         * [gribid](#gribid)
-        * [newbaseid](#newbaseid)
+        * [QueryDataid](#querydataid)
         * [name](#name)
         * [offset](#offset)
         * [divisor](#divisor)
@@ -32,8 +29,8 @@ Table of Contents
         * [aggregatetype](#aggregatetype)
         * [aggregatelength](#aggregatelength)
         * [templatenumber](#templatenumber)
-    * [NetCDF to NewBase parameter mapping](#netcdf-to-newbase-parameter-mapping)
-        * [newbaseid](#newbaseid-1)
+    * [NetCDF to QueryData parameter mapping](#netcdf-to-querydata-parameter-mapping)
+        * [QueryDataid](#querydataid-1)
         * [name](#name-1)
         * [offset](#offset-1)
         * [divisor](#divisor-1)
@@ -43,11 +40,11 @@ Table of Contents
         * [aggregatelength](#aggregatelength-1)
   * [Example queries](#example-queries)
 
- 
+
 #Introduction 
 
 The Smartmet download plugin provides access to the timeseries data
-interpolated from the querydata. It provides grid data from the qengine as
+interpolated from the QueryData. It provides grid data from the qengine as
 binary data. The plugin supports GRIB (GRIB1 or GRIB2), NetCDF and
 QueryData formats. Supports all proj.4 projections depending on the
 output format.
@@ -95,10 +92,10 @@ The parameter option is used for selecting the parameters that are to be extract
 
 ### Regular parameter names
 
-Regular newbase parameter names such as Temperature, WindSpeedMS are are recognized as it  is.
+Regular QueryData parameter names such as Temperature, WindSpeedMS are are recognized as it  is.
 
 ### Numeric parameters
-Newbase numbers are allowed as parameter identifiers. For example, the newbaseid, 1, referes to the "air_pressure_at_sea_level", which has standardname "air_pressure_at_sea_level" and a longname  "Air pressure at sea level".
+QueryData numbers are allowed as parameter identifiers. The QueryData parameters can be fetched using qdinfo. For example, the QueryDataid, 1, referes to the "air_pressure_at_sea_level", which has standardname "air_pressure_at_sea_level" and a longname  "Air pressure at sea level".
 
 
 ## Time control
@@ -214,20 +211,27 @@ The Download plugin's main configuration file is
 set in Smartmet server's configuration. The configuration file defines
 format specific configuration files for parameter mapping.
 
+###GRIB Configuration
 Configuration file for GRIB parameter mapping can be given as follows.  If GRIB
-output is not required this setting can be omitted.
+output is not required this setting can be omitted. The configuraion file for the GRIB parameter mapping is given in the subsection GRIB_API to QueryData parameter mapping #grib_api-to-querydata-parameter-mapping
 
 <pre><code> 
 gribconfig = <filename>;
 </code></pre>
 
-Configuration file for NetCDF parameter mapping can be given as follows.  If NetCDF output is not required this setting can be omitted.
+###NetCDF Configuration
+
+Configuration file for NetCDF parameter mapping can be given as follows.  If NetCDF output is not required this setting can be omitted. The configuraion file for the NetCDF  parameter mapping is given in the subsection NetCDF to QueryData parameter mapping
 
 <pre><code> 
 netcdfconfig = <filename>;
 </code></pre>
 
-Path for temporary NetCDF files.
+
+###Producers
+The Default producer is "hirlam". We can specify the names of other producers in  a list and can enable the producer which is to be used. The default producer is the top in the list. Producer specific settings are loaded in the order set in producers.enabled.
+
+###Path for temporary NetCDF files.
 <pre><code> 
 tempdirectory = <pathname>;
 </code></pre>
@@ -235,21 +239,21 @@ tempdirectory = <pathname>;
 * default: /dev/shm. 
 * Note: for better performance memory mapped file system should be used. Complete NetCDF files (multiple files when  processing simultaneous download requests) are written to this  location; disk space availability could become an issue.
 
-## GRIB_API to NewBase parameter mapping.
+## GRIB_API to QueryData parameter mapping.
 
 ###JSON-style GRIB-parameters mapping
 
-Configuration file grib.json contains  a list of elements and each element represents a single NewBase-GRIB_API mapping [ mapping_node1, mapping_node2 ...]
+Configuration file grib.json contains  a list of elements and each element represents a single QueryData-GRIB_API mapping [ mapping_node1, mapping_node2 ...]
 
 Each mapping_node contains key-value-pairs where the key can be any of the following: 
 
-gribid, newbaseid, name, offset, divisor, leveltype, levelvalue, centre, aggregatetype, aggregatelength, templatenumber
+gribid, QueryDataid, name, offset, divisor, leveltype, levelvalue, centre, aggregatetype, aggregatelength, templatenumber
 
 ####gribid
 value of a GRIB-API paramId
 
-####newbaseid
-value of a Newbase parameter number
+####QueryDataid
+value of a QueryData parameter number
 
 ####name
 Text representing the name of the element
@@ -263,10 +267,10 @@ out_value = ( in_value + offset ) / divisor
 default = 1
 
 ####leveltype :
-The level type definition in NewBase
+The level type definition in QueryData
 
 ####levelvalue
-The level value for Newbase
+The level value for QueryData
 
 ####center
 GRIB-API centre definition. efkl for the local FMI definitions. Note: center != centre
@@ -276,21 +280,22 @@ GRIB-API method of aggregate
 
 ####aggregatelength
 Duration of aggregation  in minutes
-For example, for  00-24 UTC maximum temperature at 2 meters, which has a gribid of 51 and  anewbaseid 358, has an aggregate length of 1440 minutes, ie, 24 hours * 60 minutes.
+For example, for  00-24 UTC maximum temperature at 2 meters, which has a gribid of 51 and  QueryDataid 358, has an aggregate length of 1440 minutes, i.e., 24 hours * 60 minutes.
 
 ####templatenumber
-GRIB-APIn productDefinitionTemplateNumber http://old.ecmwf.int/publications/manuals/d/gribapi/fm92/grib2/detail/ctables/4/0/
 
-##NetCDF to NewBase parameter mapping
+<a href="http://apps.ecmwf.int/codes/grib/format/grib2/ctables/4/0">GRIB-APIn productDefinitionTemplateNumber.
 
-The configuration file  netcdf.json which contains  a list of elements and each element represents a single NewBase-NetCDF_API mapping [ mapping_node1, mapping_node2 ...]
+##NetCDF to QueryData parameter mapping
+
+The configuration file  netcdf.json which contains  a list of elements and each element represents a single QueryData-NetCDF_API mapping [ mapping_node1, mapping_node2 ...]
 
 Each mapping_node contains key-value-pairs where the key can be any of the following: 
 
-newbaseid, name, standardname, longname, unit, divisor, offset,aggregatetype, aggregatelength.
+QueryDataid, name, standardname, longname, unit, divisor, offset,aggregatetype, aggregatelength.
 
-####newbaseid
-value of a Newbase parameter number
+####QueryDataid
+value of a QueryData parameter number
 
 ####name
 Text representing the name of the element
@@ -304,10 +309,10 @@ out_value = ( in_value + offset ) / divisor
 default = 1
 
 ####leveltype :
-The level type definition in NewBase
+The level type definition in QueryData
 
 ####levelvalue
-The level value for Newbase
+The level value for QueryData
 
 
 ####aggregatetype
@@ -321,10 +326,35 @@ Aggregate duration  in minutes.
 # Example queries
 
 * Default producer, GRIB2
+<pre><code>
+http://data.fmi.fi/fmi-apikey/your-api-key/download?param=temperature,windspeedms,winddirection,humidity,dewpoint&format=grib2 
+</code></pre>
+
 * Default producer, GRIB1
+<pre><code>
+http://data.fmi.fi/fmi-apikey/your-api-key/download?param=temperature,windspeedms,winddirection,humidity,dewpoint&format=grib1
+</code></pre>
 * Hirlam pressure levels, GRIB2
+<pre><code>
+http://data.fmi.fi/fmi-apikey/your-api-key/download?param=temperature,windspeedms,winddirection,humidity,dewpoint&format=grib2&producer=hirlam_eurooppa_painepinta
+</code></pre>
 * Hirlam pressure levels, GRIB1
-* Hirlam pinta, bbox, GRIB1
+<pre><code>
+http://data.fmi.fi/fmi-apikey/your-api-key/download?param=temperature,windspeedms,winddirection,humidity,dewpoint&format=grib1&producer=hirlam_eurooppa_painepinta
+ </code></pre>
+* Hirlam levels, bbox, GRIB1
+<pre><code>
+http://data.fmi.fi/fmi-apikey/your-api-key/download?param=temperature,windspeedms,winddirection,humidity,dewpoint&format=grib2&producer=hirlam_eurooppa_pinta&bbox=19,59,30,70
+</code></pre>
 * Hirlam pressure levels, bbox, GRIB2
+<pre><code>
+http://data.fmi.fi/fmi-apikey/your-apt-key/download?param=temperature,windspeedms,winddirection,humidity,dewpoint&format=grib2&producer=hirlam_eurooppa_pinta&bbox=19,59,30,70
+</code></pre>
 * Hirlam pressure levels, bbox, levels, GRIB2
-* Hirlam pinta, bbox, timestep, GRIB2 
+<pre><code>
+http://data.fmi.fi/fmi-apikey/your-api-key/download?param=temperature,windspeedms,winddirection,humidity,dewpoint&format=grib2&producer=hirlam_eurooppa_pinta&bbox=19,59,30,70&levels=50,100,300,400,700
+</code></pre>
+* Hirlam levels, bbox, timestep, GRIB2 
+<pre><code>
+http://data.fmi.fi/fmi-apikey/your-api-key/download?param=temperature,windspeedms,winddirection,humidity,dewpoint&format=grib2&model=hirlam_eurooppa_pinta&bbox=19,59,30,70&timestep=180
+</code></pre>
