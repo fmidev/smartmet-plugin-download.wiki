@@ -48,7 +48,7 @@ Table of Contents
 
 #Introduction 
 
-The Smartmet download plugin provides access to the timeseries data
+The SmartMet download plugin provides access to the timeseries data
 interpolated from the QueryData. It provides grid data from the qengine as
 binary data. The plugin supports GRIB (GRIB1 or GRIB2), NetCDF and
 QueryData formats. Supports all proj.4 projections depending on the
@@ -115,14 +115,14 @@ It is not possible to specify both a timestep and specific times, but it is poss
 
 ### Origintime
 
-The query string field "origintime" can be used to select a specific data file to be read by the Smartmet server. Each QueryData file should have a distinct origintime, i.e,   the time the data was created. This is used more as a unique identification number for a data file than as a definition of the data contents. Origintime itself does not necessarily relate to the time parameters in the data rows. For example,  the QueryData files can be created with the same forecast contents multiple times, but the origintime changes for  each run.
+The query string field "origintime" can be used to select a specific data file to be read by the SmartMet server. Each QueryData file should have a distinct origintime, i.e,   the time the data was created. This is used more as a unique identification number for a data file than as a definition of the data contents. Origintime itself does not necessarily relate to the time parameters in the data rows. For example,  the QueryData files can be created with the same forecast contents multiple times, but the origintime changes for  each run.
 
 The origintime for the data to use can be chosen with the option:
 
 <pre><code>origintime=t</code></pre>
 
 where t can be a 12 character timestamp.  
-If this field  is not used, Smartmet server uses the earliest origintime available for the used data model/producer.
+If this field  is not used, SmartMet server uses the earliest origintime available for the used data model/producer.
 
 ### Time interval
 Option syntax: 
@@ -213,7 +213,7 @@ If projection is not given, the  original projection of the data is returned.
 ## Main configuration file
 
 The Download plugin's main configuration file is
-set in Smartmet server's configuration. The configuration file defines
+set in SmartMet server's configuration. The configuration file defines
 format specific configuration files for parameter mapping.
 
 ###GRIB Configuration
