@@ -82,12 +82,15 @@ The interface derives from the timeseries module. See it's documentation for the
 ## Levels
 By default all levels are printed. This can be limited with the options.
 
-<pre><code> level=value
+<pre><code>level=value
 levels=value1,value2,...
+minlevel=value1
+maxlevel=value2
 </code></pre>
 
 For example, to get levels 700 hPa and 850 hPa, give levels=700,850 as values in the  levels option.
-
+To get level ranges, e.g. levels between/including 700 hPa and 850 hPa, give minlevel=700 and maxlevel=850.
+Level ranges can be queried for hybrid and pressure level data.
 
 ##Parameters
 
