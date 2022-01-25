@@ -207,6 +207,38 @@ The plugin uses gdal, <a href="www.gdal.org">Geospatial Data Abstraction Library
 
 If projection is not given, the  original projection of the data is returned.
 
+### Source is querydata
+
+Supported input projections are as follows
+- Output as NetCDF
+  - LatLon
+  - Polar Stereographic
+  - YKJ
+- Output as GRIB
+  - LatLon
+  - RotatedLatLon
+  - Polar Stereographic
+  - Mercator
+
+## Source is grid-engine (`source=grid`)
+
+Supported input projections are as follows
+
+- Output as NetCDF
+  - LatLon
+  - Rotated LatLon
+  - Polar Stereographic
+  - Mercator
+  - LambertConformal
+- Output as GRIB
+  - LatLon
+  - Rotated LatLon
+  - Polar Stereographic
+  - Mercator
+  - LambertConformal
+  - LambertAzimuthalEqualArea
+
+
 # Configuration
 
 ## Main configuration file
