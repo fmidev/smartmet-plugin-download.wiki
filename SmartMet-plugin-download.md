@@ -46,7 +46,7 @@ Table of Contents
 
 
 
-#Introduction 
+# Introduction 
 
 The SmartMet download plugin provides access to the timeseries data
 interpolated from the QueryData. It provides grid data from the qengine as
@@ -61,7 +61,7 @@ selecting every Nth grid point along the x and the y direction and
 also by grid size based on the number of cells in the x and the y
 direction.
 
-#Interface
+# Interface
 The interface derives from the timeseries module. See it's documentation for the options below:
 
 * starttime, endtime
@@ -88,7 +88,7 @@ levels=value1,value2,...
 
 For example, to get levels 700 hPa and 850 hPa, give levels=700,850 as values in the  levels option.
 
-##Parameters
+## Parameters
 
 The parameter option is used for selecting the parameters that are to be extracted from the model. The option format is as follows:
 
@@ -215,7 +215,7 @@ The Download plugin's main configuration file is
 set in SmartMet server's configuration. The configuration file defines
 format specific configuration files for parameter mapping.
 
-###GRIB Configuration
+### GRIB Configuration
 Configuration file for GRIB parameter mapping can be given as follows.  If GRIB
 output is not required this setting can be omitted. The configuraion file for the GRIB parameter mapping is given in the subsection  [GRIB_API to QueryData parameter mapping.](#grib_api-to-querydata-parameter-mapping)
 
@@ -223,7 +223,7 @@ output is not required this setting can be omitted. The configuraion file for th
 gribconfig = <filename>;
 </code></pre>
 
-###NetCDF Configuration
+### NetCDF Configuration
 
 Configuration file for NetCDF parameter mapping can be given as follows.  If NetCDF output is not required this setting can be omitted. The configuraion file for the NetCDF  parameter mapping is given in the subsection [NetCDF to QueryData parameter mapping](#netcdf-to-querydata-parameter-mapping)
 
@@ -232,10 +232,10 @@ netcdfconfig = <filename>;
 </code></pre>
 
 
-###Producers
+### Producers
 The Default producer is "hirlam". We can specify the names of other producers in  a list and can enable the producer which is to be used. The default producer is the top in the list. Producer specific settings are loaded in the order set in producers.enabled.
 
-###Path for temporary NetCDF files.
+### Path for temporary NetCDF files.
 <pre><code> 
 tempdirectory = <pathname>;
 </code></pre>
@@ -251,44 +251,44 @@ Each mapping_node contains key-value-pairs where the key can be any of the follo
 
 gribid, QueryDataid, name, offset, divisor, leveltype, levelvalue, centre, aggregatetype, aggregatelength, templatenumber
 
-###gribid
+### gribid
 value of a GRIB-API paramId
 
-###QueryDataid
+### QueryDataid
 value of a QueryData parameter number
 
-###name
+### name
 Text representing the name of the element
 
-###offset
+### offset
 out_value = ( in_value + offset ) / divisor
 default: 0
 
-###divisor
+### divisor
 out_value = ( in_value + offset ) / divisor
 default = 1
 
-###leveltype :
+### leveltype :
 The level type definition in QueryData
 
-###levelvalue
+### levelvalue
 The level value for QueryData
 
-###center
+### center
 GRIB-API centre definition. efkl for the local FMI definitions. Note: center != centre
 
-###aggregatetype
+### aggregatetype
 GRIB-API method of aggregate
 
-###aggregatelength
+### aggregatelength
 Duration of aggregation  in minutes
 For example, for  00-24 UTC maximum temperature at 2 meters, which has a gribid of 51 and  QueryDataid 358, has an aggregate length of 1440 minutes, i.e., 24 hours * 60 minutes.
 
-###templatenumber
+### templatenumber
 
 <a href="http://apps.ecmwf.int/codes/grib/format/grib2/ctables/4/0">GRIB-APIn productDefinitionTemplateNumber</a>
 
-##NetCDF to QueryData parameter mapping
+## NetCDF to QueryData parameter mapping
 
 The configuration file  netcdf.json which contains  a list of elements and each element represents a single QueryData-NetCDF_API mapping [ mapping_node1, mapping_node2 ...]
 
@@ -296,31 +296,31 @@ Each mapping_node contains key-value-pairs where the key can be any of the follo
 
 QueryDataid, name, standardname, longname, unit, divisor, offset,aggregatetype, aggregatelength.
 
-###QueryDataid
+### QueryDataid
 value of a QueryData parameter number
 
-###name
+### name
 Text representing the name of the element
 
-###offset
+### offset
 out_value = ( in_value + offset ) / divisor
 default: 0
 
-###divisor
+### divisor
 out_value = ( in_value + offset ) / divisor
 default = 1
 
-###leveltype :
+### leveltype :
 The level type definition in QueryData
 
-###levelvalue
+### levelvalue
 The level value for QueryData
 
 
-###aggregatetype
+### aggregatetype
 NetCFD method of aggregate
 
-###aggregatelength
+### aggregatelength
 Aggregate duration  in minutes.
 
 
