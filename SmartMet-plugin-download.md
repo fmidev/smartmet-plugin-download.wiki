@@ -220,7 +220,7 @@ Supported input projections are as follows
   - Polar Stereographic
   - Mercator
 
-## Source is grid-engine (`source=grid`)
+### Source is grid-engine (`source=grid`)
 
 Supported input projections are as follows
 
